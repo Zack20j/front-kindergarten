@@ -1,12 +1,12 @@
 import Link from "next/link";
 import {
-  ArrowRight,
-  BookOpen,
-  Mail,
-  Newspaper,
-  Palette,
-  Sparkles,
-  Sun,
+    ArrowRight,
+    BookOpen,
+    Mail,
+    Newspaper,
+    Palette,
+    Sparkles,
+    Sun,
 } from "lucide-react";
 import EfemerideCard from "../components/cartelera/EfemerideCard";
 import PostCard from "../components/cartelera/PostCard";
@@ -23,7 +23,7 @@ import type { PostApiResponse } from "@/types/post";
 const ENLACES = [
     { icon: Mail, title: "Correo institucional", href: "mailto:info@luisacaceres.edu.ve", iconColor: "text-tertiary", bgColor: "bg-tertiary-container" },
     { icon: BookOpen, title: "Libros didácticos", href: "/material/libros-didacticos", iconColor: "text-primary", bgColor: "bg-primary-container" },
-    { icon: Palette, title: "Para pintar", href: "/juegos", iconColor: "text-tertiary", bgColor: "bg-tertiary-container" },
+    { icon: Palette, title: "Juegos didácticos", href: "/juegos", iconColor: "text-tertiary", bgColor: "bg-tertiary-container" },
     // { icon: Palette, title: "Para pintar", href: "/material/para-pintar", iconColor: "text-tertiary", bgColor: "bg-tertiary-container" },
 ];
 
@@ -77,7 +77,9 @@ export default async function CarteleraPage() {
     const visibleEphemerides = (upcomingEphemerides.length > 0 ? upcomingEphemerides : ephemerisWithImage)
         .slice(0, EPHEMERIS_LIMIT);
 
-    const urgentEvent = featuredEvents[0];
+    const urgentEvent = [...featuredEvents].sort((a, b) =>
+        (b.publishedAt ?? b.startsAt).localeCompare(a.publishedAt ?? a.startsAt)
+    )[0];
 
     return (
         <main className="flex-grow">

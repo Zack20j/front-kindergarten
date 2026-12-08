@@ -9,6 +9,7 @@ import {
   MessageCircleHeart,
   Phone,
   Sparkles,
+  PinIcon,
 } from 'lucide-react';
 import ContactCard from '../components/contact/ContactCard';
 import PageHero from '../components/ui/PageHero';
@@ -28,6 +29,7 @@ export default function ContactoPage() {
         icon={MessageCircleHeart}
         tone="secondary"
       />
+
 
       <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-6 md:py-16">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
@@ -49,6 +51,8 @@ export default function ContactoPage() {
                 },
               ]}
             />
+
+
           </Reveal>
 
           <Reveal variant="right" delay={100}>
@@ -84,7 +88,7 @@ export default function ContactoPage() {
         </div>
 
         <Reveal delay={80}>
-          <div className="mt-4 grid gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3">
+          <div className="mt-4 grid gap-2.5 sm:mt-6 sm:grid-cols-4 sm:gap-3">
             <a
               href="tel:+582861234567"
               className="card-clay flex items-center gap-3 p-4"
@@ -100,6 +104,8 @@ export default function ContactoPage() {
                   Lun a vie · 7 AM a 4:30 PM
                 </span>
               </span>
+
+
             </a>
 
             <a
@@ -132,26 +138,21 @@ export default function ContactoPage() {
                 </span>
               </span>
             </Link>
-          </div>
-        </Reveal>
 
-        <Reveal delay={140}>
-          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[1.5rem] border border-outline-variant/40 bg-surface-container-low p-5 sm:mt-8 sm:flex-row sm:items-center sm:rounded-[1.75rem]">
-            <p className="flex items-center gap-2 text-sm font-semibold text-on-surface-variant">
-              <Sparkles className="size-4 text-tertiary" aria-hidden="true" />
-              ¿Prefieres una visita? Te recibimos con mucho gusto.
-            </p>
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-              <Link href="/ubicacion" className="btn btn-ghost btn-sm w-full sm:w-auto">
-                <MapPin className="size-4" aria-hidden="true" />
-                Ver ubicación
-              </Link>
-              <Link href="/admisiones" className="btn btn-primary btn-sm w-full shrink-0 sm:w-auto">
-                Solicitar cupo
-              </Link>
+            <div className="card-clay flex items-center gap-3 p-4">
+
+              <span>
+                <Link href="/ubicacion" className="btn btn-ghost btn-sm w-full sm:w-auto">
+                  <MapPin className="size-4" aria-hidden="true" />
+                  Ver ubicación en el mapa
+                </Link>
+
+              </span>
             </div>
           </div>
         </Reveal>
+
+
       </div>
     </main>
   );

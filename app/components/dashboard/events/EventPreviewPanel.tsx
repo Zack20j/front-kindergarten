@@ -23,6 +23,7 @@ interface EventPreviewPanelProps {
  */
 export default function EventPreviewPanel({ kind, title, day, month, categoryId, description, imageUrl, highlighted }: EventPreviewPanelProps) {
   const category = getCategoryById(categoryId);
+  const urgentText = description.trim() || title.trim() || "Tu mensaje aparecerá aquí.";
 
   return (
     <section className="sticky top-24 rounded-2xl border border-outline-variant/50 bg-surface-container-lowest p-6 md:p-8 dark:bg-surface-container-low">
@@ -34,7 +35,7 @@ export default function EventPreviewPanel({ kind, title, day, month, categoryId,
       <div className="space-y-4">
         {highlighted && (
           <div className="overflow-hidden rounded-2xl">
-            <UrgentBanner notice={{ active: true, text: description || "Tu mensaje aparecerá aquí." }} />
+            <UrgentBanner notice={{ active: true, text: urgentText }} />
           </div>
         )}
 

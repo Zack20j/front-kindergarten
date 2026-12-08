@@ -39,14 +39,14 @@ const NAV_LINKS: NavLinkItem[] = [
     children: [
       { label: 'Reseña Histórica', href: '/nosotros/historia' },
       { label: 'Organigrama', href: '/organigrama' },
-      { label: 'PEIC', href: '#' },
+      // { label: 'PEIC', href: '#' },
     ],
   },
   { label: 'Cartelera', href: '/cartelera', icon: Newspaper },
   { label: 'Galería', href: '/galeria', icon: Images },
   { label: 'Inscripción', href: '/admisiones', icon: ClipboardCheck },
-  { label: 'Ubicación', href: '/ubicacion', icon: MapPin },
-  { label: 'Organigrama', href: '/organigrama', icon: Network },
+  // { label: 'Ubicación', href: '/ubicacion', icon: MapPin },
+  // { label: 'Organigrama', href: '/organigrama', icon: Network },
   { label: 'Contacto', href: '/contacto', icon: MessageCircleHeart },
 ];
 
@@ -94,11 +94,10 @@ export default function Header() {
 
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 print:hidden">
         <div
-          className={`mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-[1.6rem] border px-3 transition-all duration-300 sm:px-5 ${
-            isScrolled
-              ? 'border-outline-variant/70 bg-background/92 shadow-[0_18px_40px_-28px_rgba(31,48,56,0.55)] backdrop-blur-xl'
-              : 'border-transparent bg-background/70 backdrop-blur-md'
-          }`}
+          className={`mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-[1.6rem] border px-3 transition-all duration-300 sm:px-5 ${isScrolled
+            ? 'border-outline-variant/70 bg-background/92 shadow-[0_18px_40px_-28px_rgba(31,48,56,0.55)] backdrop-blur-xl'
+            : 'border-transparent bg-background/70 backdrop-blur-md'
+            }`}
         >
           <Logo />
 
@@ -116,11 +115,10 @@ export default function Header() {
                   key={link.label}
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  className={`rounded-full px-2.5 py-2 text-[0.82rem] font-bold transition-all duration-200 ${
-                    isActive(link.href)
-                      ? 'bg-primary-container text-on-primary-container shadow-[inset_0_-2px_0_rgba(12,108,139,0.16)]'
-                      : 'text-on-surface-variant hover:bg-primary-container/45 hover:text-primary'
-                  }`}
+                  className={`rounded-full px-2.5 py-2 text-[0.82rem] font-bold transition-all duration-200 ${isActive(link.href)
+                    ? 'bg-primary-container text-on-primary-container shadow-[inset_0_-2px_0_rgba(12,108,139,0.16)]'
+                    : 'text-on-surface-variant hover:bg-primary-container/45 hover:text-primary'
+                    }`}
                 >
                   {link.label}
                 </Link>
@@ -164,9 +162,8 @@ export default function Header() {
       </header>
 
       <div
-        className={`fixed inset-0 z-[60] xl:hidden print:hidden ${
-          isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'
-        }`}
+        className={`fixed inset-0 z-[60] xl:hidden print:hidden ${isMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
       >
@@ -175,9 +172,8 @@ export default function Header() {
           tabIndex={isMenuOpen ? 0 : -1}
           onClick={() => setIsMenuOpen(false)}
           aria-label="Cerrar menú"
-          className={`absolute inset-0 h-full w-full cursor-default bg-inverse-surface/55 backdrop-blur-sm transition-opacity duration-300 ${
-            isMenuOpen ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute inset-0 h-full w-full cursor-default bg-inverse-surface/55 backdrop-blur-sm transition-opacity duration-300 ${isMenuOpen ? 'opacity-100' : 'opacity-0'
+            }`}
         />
 
         <aside
@@ -185,9 +181,8 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menú principal"
-          className={`absolute right-0 top-0 flex h-[100dvh] w-[88%] max-w-sm flex-col rounded-l-[2rem] border-l border-outline-variant/40 bg-background shadow-[-24px_0_60px_-30px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-out ${
-            isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
+          className={`absolute right-0 top-0 flex h-[100dvh] w-[88%] max-w-sm flex-col rounded-l-[2rem] border-l border-outline-variant/40 bg-background shadow-[-24px_0_60px_-30px_rgba(0,0,0,0.55)] transition-transform duration-300 ease-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+            }`}
         >
           <div className="flex items-center justify-between border-b border-outline-variant/40 px-5 py-5">
             <Logo />
@@ -220,11 +215,10 @@ export default function Header() {
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={isActive(link.href) ? 'page' : undefined}
-                  className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 py-3 text-[0.95rem] font-bold transition-colors ${
-                    isActive(link.href)
-                      ? 'bg-primary-container text-on-primary-container'
-                      : 'text-on-surface-variant hover:bg-primary-container/40 hover:text-primary'
-                  }`}
+                  className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 py-3 text-[0.95rem] font-bold transition-colors ${isActive(link.href)
+                    ? 'bg-primary-container text-on-primary-container'
+                    : 'text-on-surface-variant hover:bg-primary-container/40 hover:text-primary'
+                    }`}
                 >
                   <span className="grid size-9 place-items-center rounded-xl bg-surface-container-high/70">
                     <Icon className="size-[18px]" aria-hidden="true" />

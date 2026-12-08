@@ -96,7 +96,7 @@ export default function EventComposer() {
     date: form.date,
     location: form.location,
     categoryId: form.categoryId,
-    description: isEphemeris ? form.description : "",
+    description: isEphemeris || form.highlighted ? form.description.trim() : "",
     kind: form.kind,
     imageUrl: form.image?.url ?? null,
     featured: form.highlighted,
@@ -191,15 +191,19 @@ export default function EventComposer() {
               <EventCategoryPicker value={form.categoryId} onChange={(categoryId) => update("categoryId", categoryId)} />
             </section>
 
-            {isEphemeris && (
+            {(isEphemeris || form.highlighted) && (
               <section className="space-y-6 rounded-2xl border border-outline-variant/50 bg-surface-container-lowest p-6 md:p-8 dark:bg-surface-container-low">
-                <h2 className="text-[1.25rem] font-bold text-on-surface">Foto y mensaje</h2>
-                <EventPhotoUpload
-                  image={form.image}
-                  uploading={isUploadingPhoto}
-                  onSelect={handlePhotoSelect}
-                  onRemove={() => update("image", null)}
-                />
+                <h2 className="text-[1.25rem] font-bold text-on-surface">
+                  {isEphemeris ? "Foto y mensaje" : "Mensaje del aviso urgente"}
+                </h2>
+                {isEphemeris && (
+                  <EventPhotoUpload
+                    image={form.image}
+                    uploading={isUploadingPhoto}
+                    onSelect={handlePhotoSelect}
+                    onRemove={() => update("image", null)}
+                  />
+                )}
                 <EventMessageInput
                   value={form.description}
                   onChange={(description) => update("description", description)}

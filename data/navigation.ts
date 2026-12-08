@@ -22,7 +22,7 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/dashboard/inscripciones",
     roles: ["ADMIN"],
   },
-  { id: "settings", label: "Nada por ahora", icon: "settings", iconFilled: false, href: "#" },
+  // { id: "settings", label: "Nada por ahora", icon: "settings", iconFilled: false, href: "#" },
 ];
 
 export const ACTIVE_NAV_ID = "announcements";
